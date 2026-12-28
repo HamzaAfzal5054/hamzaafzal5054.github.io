@@ -100,7 +100,7 @@ nav .pill{background:#090909aa;color:white;border:1px solid #ffffff55}
 .hero{background:#000;min-height:100svh;height:100svh;padding:0 6vw;isolation:isolate}
 .journey{height:390svh}
 #reveal{top:280svh}
-.robot{position:absolute;left:70%;top:55%;width:min(64vw,92svh);aspect-ratio:1;pointer-events:none;will-change:transform,opacity}
+.robot{position:absolute;left:70%;top:53%;width:min(56vw,86svh);aspect-ratio:1;pointer-events:none;will-change:transform,opacity}
 .robot img{display:block;width:100%;height:100%;mask-image:radial-gradient(ellipse,black 58%,transparent 72%);object-fit:contain}
 .robot:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 47%,#ff763345 50%,transparent 53%);mix-blend-mode:screen;transform:translateY(var(--scan,-55%));opacity:var(--signal,0)}
 .intro{animation:none;will-change:transform,opacity}
@@ -124,7 +124,7 @@ article{background:#101010}
 #work output{color:#ff945e}
 #contact{background:#050505}
 @media(max-width:900px){
-.robot{width:min(92vw,49svh);left:61%;top:34%}
+.robot{width:min(86vw,43svh);left:61%;top:33%}
 .hero{align-items:flex-end;padding-bottom:10svh}
 .intro p{margin:18px 0;max-width:310px}
 h1{font-size:min(16vw,12svh);margin:20px 0}
@@ -133,7 +133,7 @@ h1{font-size:min(16vw,12svh);margin:20px 0}
 .scroll{bottom:20px}
 }
 @media(max-width:520px){
-.robot{top:32%;left:58%;width:min(100vw,45svh)}
+.robot{top:32%;left:58%;width:min(90vw,41svh)}
 .hero{padding-bottom:8svh}
 .intro p{font-size:15px}
 #projects p{font-size:12px;line-height:1.4}
@@ -164,11 +164,15 @@ h1{margin:14px 0;font-size:12svh}
 @media(prefers-reduced-motion:reduce){.robot{opacity:1;position:relative;top:auto;left:auto;transform:none;margin:auto}}
 @media(max-width:520px){nav a[href="#contact"]{display:none}nav{gap:10px}}
 @media(max-width:370px){nav a[href="#work"]{display:none}}
+ .hero{background:radial-gradient(ellipse at 50% 40%,#251d18,#050505 65%)}
+.stage{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+.stage:before{content:'';position:absolute;left:20%;top:-10%;width:60%;height:100%;background:linear-gradient(#ffe4bf33,transparent 90%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(36px);mask-image:radial-gradient(ellipse,black,transparent 70%)}
+.stage:after{content:'';position:absolute;left:8%;width:84%;bottom:6%;height:11%;background:radial-gradient(ellipse,#e8ad7155,transparent 71%);transform:perspective(400px) rotateX(55deg)}
 </style>
 <header><strong>HA<span>.</span></strong><nav><a href="#reveal">Projects</a><a href="#work">AI Lab</a><a href="#contact">Contact</a><a href="https://github.com/HamzaAfzal5054">GitHub ↗</a><a class="pill" href="https://www.linkedin.com/in/hamza-afzal-848688361/">LinkedIn ↗</a></nav></header>
 <main id="home">
 <div class="journey"><div id="reveal"></div><section class="hero">
-<div class="robot"><img src="robot.jpg" alt="White humanoid robot with an illuminated orange visor"></div>
+<div class="stage"></div><div class="robot"><img src="android-male.jpg" alt="Industrial humanoid robot with an illuminated core"></div>
 <div class="intro"><small>AI Engineer · 5th semester</small>
 <h1>Hamza<br>Afzal<span >.</span></h1>
 <p>I build AI systems for flood response and content analysis.</p>
@@ -193,7 +197,7 @@ h1{margin:14px 0;font-size:12svh}
 <footer>Hamza Afzal<a href="#home">Back to top ↑</a></footer>
 </main>
 <dialog><img alt=""><form method="dialog"><button>Close</button></form></dialog>
-<script src="robot.js"></script>
+<script src="android-v2.js"></script>
 <script>
 const viewer=document.querySelector('dialog')
 const cards=document.querySelectorAll('.card')
@@ -206,6 +210,7 @@ cards.forEach(card=>{
   }
 })
 
+const stage=document.querySelector(".stage")
 const robot=document.querySelector('.robot')
 const intro=document.querySelector('.intro')
 const projects=document.querySelector('#projects')
@@ -228,14 +233,15 @@ function render(time){
   progress+=(target-progress)*follow
   x+=(pointerX-x)*follow
   y+=(pointerY-y)*follow
-  const travel=ease(progress/.39)
+  const travel=ease(progress/.23)
   const reveal=ease((progress-.76)/.21)
-  const fade=ease(progress/.16)
+  const fade=ease(progress/.14)
   const mobile=innerWidth<=900
   const center=mobile?(innerWidth<=520?8:11):20
   const offset=(mobile?(innerWidth<=520?18:16):-5)*travel
-  const zoom=1+travel*(mobile?.85:.14)+ease((progress-.48)/.35)*.45
+  const zoom=1+travel*(mobile?.8:.04)+ease((progress-.34)/.35)*(mobile?.62:.12)
   robot.style.transform='translate(-50%,-50%) translate3d('+(-center*travel)+'vw,'+offset+'svh,0) scale('+zoom+') rotate('+((1-travel)*x*2)+'deg)'
+  stage.style.opacity=travel*(1-reveal)
   window.poseRobot?.(progress,x,y)
   robot.style.opacity=1-reveal*.75
   intro.style.transform='translate3d(0,'+(-fade*90)+'px,0)'
