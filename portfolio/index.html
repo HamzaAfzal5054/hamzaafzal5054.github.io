@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hamza Afzal — Interactive Portfolio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:white;font:16px Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:3vw}
+header,footer{padding:32px 6vw}
+header{position:absolute;width:100%;z-index:3}
+strong{font-size:24px;letter-spacing:-1.5px}
+strong span{color:#477bff}
+nav a:hover,footer a:hover{color:#729aff}
+.pill,button{background:white;color:black;padding:15px 24px;border-radius:40px;font:bold 14px Arial;border:0;display:inline-block;transition:.25s}
+.pill:hover,button:hover{background:#356aff;color:white;transform:translateY(-3px)}
+.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:110px 6vw}
+canvas{position:absolute;width:min(67vw,105vh);right:-2vw;top:50%;transform:translateY(-50%);mask-image:radial-gradient(black 60%,transparent 71%)}
+.intro{position:relative;animation:rise 1s both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+small{font:12px monospace;letter-spacing:2px;text-transform:uppercase}
+small:before{content:'';display:inline-block;width:8px;height:8px;background:#427aff;border-radius:50%;margin-right:12px;box-shadow:0 0 14px #427aff}
+h1,h2{font-size:clamp(60px,10vw,180px);line-height:.86;letter-spacing:-.075em;margin:30px 0}
+p{color:#b3b6c3;font-size:clamp(17px,1.5vw,24px);line-height:1.45;max-width:400px;margin:30px 0}
+.scroll{position:absolute;bottom:32px;left:6vw;font:12px monospace;letter-spacing:2px}
+article{background:#070b17;padding:8vw 6vw}
+h2{font-size:7vw}
+#work input{width:100%;accent-color:#5289ff}
+#work p{max-width:670px}
+#work output{font:22px monospace;color:#86baff}
+#plot{position:static;transform:none;width:100%;mask-image:none;max-width:360px;display:block;margin:40px auto}
+#contact{padding:8vw 6vw}
+footer{border-top:1px solid #333}
+@media(max-width:700px){
+header{padding:22px 5vw}nav{font-size:13px}nav .pill{padding:10px 12px}strong{font-size:19px}
+.hero{align-items:end;padding:0 6vw 85px;min-height:max(760px,100svh)}
+canvas{width:min(105vw,52vh);top:32%;right:-12vw}
+h1{font-size:17vw;margin:20px 0}p{margin:20px 0;max-width:310px}
+h2{font-size:11vw}.row{align-items:start;flex-direction:column}.demo{margin-top:40px}.scroll{bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{animation:none}}
+#home .hero canvas{mask-image:none;filter:drop-shadow(0 0 24px #155aff66)}
+@media(prefers-reduced-motion:no-preference){
+.journey{height:295svh}
+.hero{position:sticky;top:0}
+#work h2,#work p,#contact h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}
+@media(max-width:700px){#home .hero canvas{right:0;width:min(86vw,48vh);top:26%}}
+#home .hero canvas{right:auto;left:50%;transform:translate(-50%,-50%);width:min(68vw,105vh);height:min(49vw,76vh);top:50%;filter:drop-shadow(0 0 32px #ff905033)}
+.hero{background:radial-gradient(ellipse at 70% 35%,#292035,#080810 55%,black)}
+#projects{position:absolute;left:23%;width:54%;text-align:center;visibility:hidden;perspective:1100px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:24px auto;max-width:840px}
+.card{position:relative;display:block;text-align:left;padding:12px;border-radius:20px;background:linear-gradient(145deg,#333044,#131522);border:1px solid #ffffff30;box-shadow:0 6px 0 #090b15,0 25px 48px #0008;transform-style:preserve-3d;transform:translateY(var(--rise,0px)) rotateX(var(--pitch,0deg)) rotateY(var(--turn,0deg));transition:box-shadow .35s}
+.card:hover,.card:focus-within{box-shadow:0 6px 0 #090b15,0 18px 45px #607ef344}
+.card button{border:0;padding:0;width:100%;background:none;cursor:zoom-in;transform:translateZ(14px)}
+.card img{display:block;width:100%;aspect-ratio:1.7;object-fit:contain;background:#fff;border-radius:12px}
+.card img[src="raahat.jpg"]{background:#0b1728;object-fit:cover;object-position:top}
+@media(max-width:520px){.card p{margin:6px 0!important}.card a{margin:10px 0 0}.card{min-width:0}}
+.card a{display:block;font-size:clamp(19px,2vw,32px);letter-spacing:-.04em;margin:16px 4px 0;transform:translateZ(10px)}
+#projects a:hover{color:#ffb383}
+#projects p{font-size:15px;margin:8px 4px;color:#d8d8e3}
+dialog{padding:12px;background:#151522;color:white;border:1px solid #ffffff40;border-radius:18px}
+dialog::backdrop{background:#000c}
+dialog img{display:block;max-width:85vw;max-height:75vh}
+dialog button{margin:12px 0 0}
+.journey{position:relative}
+#reveal{position:absolute;top:165svh}
+@media(max-width:900px){
+#projects{left:6%;width:88%;top:38%}
+#home .hero canvas{width:min(92vw,52vh);height:min(80vw,45vh)}
+.cards{gap:10px;margin:16px auto}
+.card{padding:8px}
+#projects p{font-size:13px}
+}
+@media(max-width:520px){
+#projects{top:31%}
+#projects p{font-size:12px;line-height:1.3}
+.card a{font-size:18px}
+}
+@media(max-height:620px){
+#projects{top:22%}
+.card img{max-height:22vh}
+.card img[src="raahat.jpg"]{background:#0b1728;object-fit:cover;object-position:top}
+@media(max-width:520px){.card p{margin:6px 0!important}.card a{margin:10px 0 0}.card{min-width:0}}
+#projects p{font-size:12px}
+.cards{margin:10px auto}
+}
+@media(prefers-reduced-motion:reduce){#projects{position:static;visibility:visible;width:100%;padding:40px 0}.hero{flex-wrap:wrap}#reveal{top:100svh}}
+:root{--accent:#ff6b32}
+body{background:#070707;color:#f5f3ee}
+header{padding:22px 5vw;z-index:4;background:linear-gradient(black,transparent)}
+strong{font-size:27px;letter-spacing:-2px;font-weight:900}
+strong span,h1 span{color:var(--accent)}
+nav{font-size:14px}
+nav a:hover,footer a:hover{color:var(--accent)}
+nav .pill{background:#090909aa;color:white;border:1px solid #ffffff55}
+.pill:hover,button:hover{background:var(--accent);color:black}
+.hero{background:#000;min-height:100svh;height:100svh;padding:0 6vw;isolation:isolate}
+.journey{height:390svh}
+#reveal{top:280svh}
+.robot{position:absolute;left:70%;top:55%;width:min(64vw,92svh);aspect-ratio:1;pointer-events:none;will-change:transform,opacity}
+.robot img{display:block;width:100%;height:100%;mask-image:radial-gradient(ellipse,black 58%,transparent 72%);object-fit:contain}
+.robot:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 47%,#ff763345 50%,transparent 53%);mix-blend-mode:screen;transform:translateY(var(--scan,-55%));opacity:var(--signal,0)}
+.intro{animation:none;will-change:transform,opacity}
+small{color:#d4d3d1;font-size:12px;letter-spacing:1.7px}
+small:before{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+h1{font-size:clamp(65px,10.7vw,190px);letter-spacing:-.081em;line-height:.85;margin:28px 0 32px}
+.intro p{font-size:clamp(16px,1.36vw,22px);line-height:1.5;max-width:365px;color:#b9b9b9}
+.intro .pill{background:var(--accent);color:#090909;padding:17px 26px}
+.intro .pill:hover{background:white}
+.scroll{font-size:11px;color:#aaa;display:flex;align-items:center;gap:14px}
+.scroll:before{content:'';width:38px;height:1px;background:var(--accent)}
+#projects{width:82%;left:9%;top:auto;will-change:opacity,transform}
+.cards{max-width:980px;gap:28px}
+.card{background:linear-gradient(145deg,#252422,#111);border-radius:16px;box-shadow:0 5px 0 #24201f,0 18px 40px #0009;will-change:transform}
+.card:hover,.card:focus-within{box-shadow:0 5px 0 #442419,0 18px 50px #ff682226}
+.card img{border-radius:8px}
+.card a{font-size:clamp(20px,2vw,32px)}
+#projects p{color:#bcbcbc}
+article{background:#101010}
+#work input{accent-color:var(--accent)}
+#work output{color:#ff945e}
+#contact{background:#050505}
+@media(max-width:900px){
+.robot{width:min(92vw,49svh);left:61%;top:34%}
+.hero{align-items:flex-end;padding-bottom:10svh}
+.intro p{margin:18px 0;max-width:310px}
+h1{font-size:min(16vw,12svh);margin:20px 0}
+#projects{top:50%;width:90%;left:5%}
+.cards{gap:14px}
+.scroll{bottom:20px}
+}
+@media(max-width:520px){
+.robot{top:32%;left:58%;width:min(100vw,45svh)}
+.hero{padding-bottom:8svh}
+.intro p{font-size:15px}
+#projects p{font-size:12px;line-height:1.4}
+.card a{font-size:18px}
+.card{padding:8px}
+nav{gap:12px;font-size:12px}
+nav .pill{padding:9px;font-size:12px}
+}
+@media(max-height:660px){
+.hero{padding-bottom:5svh}
+.robot{top:33%;width:min(65vw,43svh)}
+.intro p{margin:12px 0;font-size:14px}
+.scroll{display:none}
+h1{margin:14px 0;font-size:12svh}
+.card img{max-height:26svh}
+}
+@media(prefers-reduced-motion:reduce){
+.journey{height:auto}
+.hero{height:auto;min-height:100svh;display:block;padding-top:110px}
+.robot{transform:translate(-50%,-50%);opacity:.45}
+#projects{position:relative;top:auto;left:auto;width:100%;visibility:visible;margin-top:80px}
+#reveal{top:auto;bottom:0}
+.scroll{display:none}
+}
+.robot canvas{position:static!important;transform:none!important;display:block;width:100%!important;height:100%!important;transform:none;mask-image:none}
+.robot:after{display:none}
+.hero{background:radial-gradient(ellipse at 68% 50%,#1a1715,#050505 66%)}
+@media(prefers-reduced-motion:reduce){.robot{opacity:1;position:relative;top:auto;left:auto;transform:none;margin:auto}}
+@media(max-width:520px){nav a[href="#contact"]{display:none}nav{gap:10px}}
+@media(max-width:370px){nav a[href="#work"]{display:none}}
+</style>
+<header><strong>HA<span>.</span></strong><nav><a href="#reveal">Projects</a><a href="#work">AI Lab</a><a href="#contact">Contact</a><a href="https://github.com/HamzaAfzal5054">GitHub ↗</a><a class="pill" href="https://www.linkedin.com/in/hamza-afzal-848688361/">LinkedIn ↗</a></nav></header>
+<main id="home">
+<div class="journey"><div id="reveal"></div><section class="hero">
+<div class="robot"><img src="robot.jpg" alt="White humanoid robot with an illuminated orange visor"></div>
+<div class="intro"><small>AI Engineer · 5th semester</small>
+<h1>Hamza<br>Afzal<span >.</span></h1>
+<p>I build AI systems for flood response and content analysis.</p>
+<a class="pill" href="#reveal">Explore projects ↓</a></div>
+<div id="projects"><small>Selected AI projects</small><div class="cards">
+<div class="card"><button aria-label="Enlarge RAAHAT AI architecture diagram"><img src="raahat.jpg" alt="RAAHAT AI architecture diagram"></button><a href="https://github.com/HamzaAfzal5054/RAAHAT-AI">RAAHAT AI ↗</a>
+<p>Predicting urban flood risk and comparing response strategies.</p></div>
+<div class="card"><button aria-label="Enlarge Fly Rank action mix chart"><img src="fly.png" alt="Fly Rank action mix chart"></button><a href="https://github.com/HamzaAfzal5054/Fly-Rank-internship">Fly Rank ↗</a>
+<p>Ranking content for editorial review with machine learning.</p></div></div>
+<a class="pill" href="#work">Try the AI Lab ↓</a></div>
+<a class="scroll" href="#reveal">SCROLL TO DISASSEMBLE</a>
+</section></div>
+<article id="work"><small>AI Lab · Interactive demo</small>
+<h2>Pattern recognition</h2>
+<p>Move the two inputs to classify a point. A nearest-neighbor model picks the majority class among the three closest training samples.</p>
+<label>Feature X<input type="range" id="x" value="38"></label>
+<label>Feature Y<input type="range" id="y" value="66"></label>
+<canvas id="plot" width="360" height="360" aria-label="Points and three nearest neighbors"></canvas>
+<output aria-live="polite"></output>
+</article>
+<section id="contact"><small>Contact</small><h2>Let’s connect.</h2><a class="pill" href="https://www.linkedin.com/in/hamza-afzal-848688361/">Find me on LinkedIn ↗</a></section>
+<footer>Hamza Afzal<a href="#home">Back to top ↑</a></footer>
+</main>
+<dialog><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="robot.js"></script>
+<script>
+const viewer=document.querySelector('dialog')
+const cards=document.querySelectorAll('.card')
+cards.forEach(card=>{
+  const image=card.querySelector('img')
+  card.querySelector('button').onclick=()=>{
+    viewer.querySelector('img').src=image.src
+    viewer.querySelector('img').alt=image.alt
+    viewer.showModal()
+  }
+})
+
+const robot=document.querySelector('.robot')
+const intro=document.querySelector('.intro')
+const projects=document.querySelector('#projects')
+const journey=document.querySelector('.journey')
+const scrollLink=document.querySelector('.scroll')
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+const clamp=value=>Math.min(1,Math.max(0,value))
+function ease(value){
+  const t=clamp(value)
+  return t*t*(3-2*t)
+}
+let progress=0,frame=0,lastTime=0
+let pointerX=0,pointerY=0,x=0,y=0
+function render(time){
+  frame=0
+  const target=clamp(scrollY/Math.max(1,journey.offsetHeight-innerHeight))
+  const dt=Math.min(60,time-lastTime)
+  lastTime=time
+  const follow=1-Math.exp(-dt/85)
+  progress+=(target-progress)*follow
+  x+=(pointerX-x)*follow
+  y+=(pointerY-y)*follow
+  const travel=ease(progress/.39)
+  const reveal=ease((progress-.76)/.21)
+  const fade=ease(progress/.16)
+  const mobile=innerWidth<=900
+  const center=mobile?(innerWidth<=520?8:11):20
+  const offset=(mobile?(innerWidth<=520?18:16):-5)*travel
+  const zoom=1+travel*(mobile?.85:.14)+ease((progress-.48)/.35)*.45
+  robot.style.transform='translate(-50%,-50%) translate3d('+(-center*travel)+'vw,'+offset+'svh,0) scale('+zoom+') rotate('+((1-travel)*x*2)+'deg)'
+  window.poseRobot?.(progress,x,y)
+  robot.style.opacity=1-reveal*.75
+  intro.style.transform='translate3d(0,'+(-fade*90)+'px,0)'
+  intro.style.opacity=1-fade
+  intro.style.visibility=fade>.99?'hidden':'visible'
+  scrollLink.style.opacity=1-fade
+  scrollLink.style.visibility=fade>.99?'hidden':'visible'
+  projects.style.opacity=reveal
+  projects.style.visibility=reveal>.02?'visible':'hidden'
+  projects.style.transform='translateY(calc(-50% + '+((1-reveal)*70)+'px))'
+  cards.forEach((card,i)=>{
+    const depth=1-ease((progress-.75-i*.03)/.2)
+    const direction=i?1:-1
+    card.style.transform='translate3d('+(direction*depth*55)+'px,'+(depth*90)+'px,0) rotateY('+(direction*depth*48+x*5)+'deg) rotateX('+(depth*24-y*4)+'deg)'
+  })
+  if(Math.abs(target-progress)+Math.abs(x-pointerX)+Math.abs(y-pointerY)>.0005)frame=requestAnimationFrame(render)
+}
+function update(){
+  if(!frame&&motion.matches)frame=requestAnimationFrame(render)
+}
+addEventListener('scroll',update,{passive:true})
+addEventListener('resize',update)
+addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse')return
+  pointerX=event.clientX/innerWidth-.5
+  pointerY=event.clientY/innerHeight-.5
+  update()
+})
+motion.onchange=()=>{
+  if(!motion.matches){
+    cancelAnimationFrame(frame)
+    frame=0
+    for(const element of [intro,robot,projects,scrollLink,...cards])element.removeAttribute('style')
+  }else update()
+}
+update()
+const graph=document.querySelector('#plot').getContext('2d')
+const samples=[[12,33],[22,57],[35,27],[18,85],[48,62],[66,82],[79,54],[91,31],[68,21],[56,40]]
+function classify(){
+  const x=document.querySelector('#x').value*3.4+10
+  const y=document.querySelector('#y').value*3.4+10
+  const points=samples.map(([a,b],i)=>({x:a*3.4+10,y:b*3.4+10,blue:i<5}))
+  points.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))
+  graph.clearRect(0,0,360,360)
+  graph.strokeStyle='#657595'
+  points.slice(0,3).forEach(p=>{
+    graph.beginPath()
+    graph.moveTo(x,y)
+    graph.lineTo(p.x,p.y)
+    graph.stroke()
+  })
+  for(const p of [...points,{x,y}]){
+    graph.fillStyle=p.blue===undefined?'white':p.blue?'#498aff':'#ff925d'
+    graph.beginPath()
+    graph.arc(p.x,p.y,10,0,Math.PI*2)
+    graph.fill()
+  }
+  document.querySelector('output').textContent='Prediction · '+(points.slice(0,3).filter(p=>p.blue).length>=2?'Blue':'Orange')
+}
+document.querySelectorAll('input').forEach(input=>input.oninput=classify)
+classify()
+</script>
+</html>
